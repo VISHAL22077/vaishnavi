@@ -1,0 +1,552 @@
+.gallery-section {
+    animation: none;
+    /* We don't need the fade in on this page */
+}
+
+.memory-slide-section {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 2rem 1rem;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.memory-slide img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.memory-description {
+    margin-top: 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: #c2185b;
+    min-height: 50px;
+    /* Ensure space for text to appear */
+    overflow: hidden;
+    /* Hide overflow during typing */
+}
+
+.memory-description p {
+    opacity: 0;
+    /* Initially hidden for typing effect */
+}
+
+.back-link-container {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.back-link {
+    font-family: 'Poppins', sans-serif;
+    color: #c2185b;
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+
+.back-link:hover {
+    color: #ad1457;
+    text-decoration: underline;
+}
+
+/* Heart icon on slideshow slides */
+.slideshow-slide {
+    position: relative;
+    /* Ensure positioning context for absolute heart icon */
+}
+
+.slide-heart-icon {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    font-size: 2em;
+    color: #e91e63;
+    /* Pink heart color */
+    opacity: 0;
+    /* Initially hidden */
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+    /* Allow clicks to pass through */
+}
+
+.slideshow-slide:hover .slide-heart-icon {
+    opacity: 1;
+    /* Show on hover */
+    transform: scale(1.1);
+    /* Slightly enlarge on hover */
+    animation: pulse 1s infinite alternate;
+    /* Pulse animation */
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1.2);
+    }
+}
+
+/* 3D Carousel Styles */
+.photo-gallery {
+    margin: 4rem auto;
+    /* Increased top margin to move it down */
+    max-width: 1000px;
+    padding: 2rem;
+    background-color: transparent;
+    /* Transparent to show rotation clearly */
+    text-align: center;
+    opacity: 0;
+    transform: translateX(-50px);
+    /* Slide in from left */
+    transition: opacity 1s ease-out, transform 1s ease-out;
+    overflow: visible;
+    /* Allow 3D elements to extend */
+}
+
+.photo-gallery.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.photo-gallery h2 {
+    font-family: 'Playfair Display', serif;
+    color: #c2185b;
+    margin-bottom: 3rem;
+    /* Increased margin for separation */
+    font-size: 3rem;
+    /* Increased font size */
+    font-weight: bold;
+    /* Made bold */
+    text-transform: uppercase;
+    /* Optional: make it more prominent */
+    letter-spacing: 2px;
+}
+
+.carousel-instruction {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    color: #c2185b;
+    margin-bottom: 2rem;
+    font-style: italic;
+}
+
+.carousel-container {
+    position: relative;
+    width: 280px;
+    /* Adjusted width for portrait photos */
+    height: 350px;
+    /* Increased height for portrait photos */
+    margin: 0 auto;
+    perspective: 1500px;
+    /* Increased perspective for more depth */
+    transform-style: preserve-3d;
+    cursor: grab;
+    user-select: none;
+}
+
+.carousel-container:active {
+    cursor: grabbing;
+}
+
+.carousel-spinner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    animation: rotate 20s infinite linear;
+    transform-origin: center center;
+    /* Rotate around the center */
+    transition: transform 0.5s ease;
+}
+
+.carousel-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    /* 6 items, 360 / 6 = 60deg. Increased radius to 500px for more zoomed out view */
+    transform: rotateY(calc(var(--i) * 60deg)) translateZ(500px);
+    -webkit-box-reflect: below 10px linear-gradient(transparent, transparent, #0004);
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    /* Center the image for best framing */
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    border: 2px solid #fff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* Smooth transition */
+}
+
+.carousel-item:hover img {
+    transform: scale(1.2) translateZ(20px);
+    /* Pop up effect */
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+    /* Glow effect */
+    border-color: #e91e63;
+    /* Pink border */
+}
+
+/* Pause on hover */
+.carousel-container:hover .carousel-spinner {
+    animation-play-state: paused;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotateY(0deg);
+    }
+
+    to {
+        transform: rotateY(360deg);
+    }
+}
+
+/* Image Zoom Modal */
+.image-zoom-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    z-index: 10000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.image-zoom-overlay.show {
+    display: flex;
+    opacity: 1;
+}
+
+.zoomed-image {
+    max-width: 95%;
+    max-height: 95%;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+    transform: scale(0.8);
+    transition: transform 0.3s ease;
+}
+
+.image-zoom-overlay.show .zoomed-image {
+    transform: scale(1);
+}
+
+.zoom-close-btn {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    background: white;
+    color: #c2185b;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.zoom-close-btn:hover {
+    background: #c2185b;
+    color: white;
+    transform: scale(1.1);
+}
+
+.carousel-item img {
+    cursor: zoom-in;
+}
+
+/* Continue to Proposal Button */
+.continue-to-proposal-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);
+    color: white;
+    text-decoration: none;
+    padding: 1.2rem 3rem;
+    font-size: 1.4rem;
+    font-family: 'Poppins', sans-serif;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(194, 24, 91, 0.4);
+    animation: glowPulse 2s ease-in-out infinite;
+    font-weight: 600;
+}
+
+.continue-to-proposal-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 30px rgba(194, 24, 91, 0.6);
+}
+
+@keyframes glowPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 5px 20px rgba(194, 24, 91, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 5px 30px rgba(194, 24, 91, 0.7);
+    }
+}
+
+/* Shayari Section Styles */
+.shayari-section {
+    text-align: center;
+    margin: 5rem auto 3rem;
+    padding: 3rem 2rem;
+    max-width: 1200px;
+    background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(194, 24, 91, 0.2);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.shayari-section:not([hidden]) {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.shayari-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    color: #c2185b;
+    margin-bottom: 3rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    animation: titlePulse 2s ease-in-out infinite;
+}
+
+@keyframes titlePulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.shayari-container {
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    justify-content: center;
+    align-items: stretch;
+}
+
+.shayari-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    opacity: 0;
+    animation: fadeInCard 0.8s ease-in-out forwards;
+    flex: 1;
+    min-width: 280px;
+    max-width: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.shayari-card:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.shayari-card:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.shayari-card:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+@keyframes fadeInCard {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.shayari-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(194, 24, 91, 0.3);
+}
+
+.shayari-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.15rem;
+    color: #333;
+    line-height: 1.8;
+    margin: 0.5rem 0;
+    font-style: italic;
+}
+
+.continue-btn {
+    background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);
+    color: white;
+    border: none;
+    padding: 1rem 3rem;
+    font-size: 1.3rem;
+    font-family: 'Poppins', sans-serif;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(194, 24, 91, 0.3);
+    animation: glowPulse 2s ease-in-out infinite;
+}
+
+.continue-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(194, 24, 91, 0.5);
+}
+
+@keyframes glowPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 5px 15px rgba(194, 24, 91, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 5px 25px rgba(194, 24, 91, 0.6);
+    }
+}
+
+/* Responsive design for shayari section */
+@media (max-width: 768px) {
+    .shayari-title {
+        font-size: 2rem;
+    }
+
+    .shayari-container {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .shayari-card {
+        min-width: auto;
+        max-width: 100%;
+    }
+
+    .shayari-text {
+        font-size: 1rem;
+    }
+
+    .shayari-section {
+        padding: 2rem 1.5rem;
+        margin: 3rem 1rem 2rem;
+    }
+
+    .continue-btn {
+        padding: 0.8rem 2rem;
+        font-size: 1.1rem;
+    }
+
+    /* Mobile responsive for photo gallery carousel */
+    .photo-gallery {
+        margin: 2rem auto;
+        padding: 1rem;
+    }
+
+    .photo-gallery h2 {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+        letter-spacing: 1px;
+    }
+
+    .carousel-instruction {
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .carousel-container {
+        width: 220px;
+        height: 280px;
+        perspective: 1200px;
+    }
+
+    .carousel-item {
+        transform: rotateY(calc(var(--i) * 60deg)) translateZ(380px);
+    }
+
+    .carousel-item:hover img {
+        transform: scale(1.1) translateZ(15px);
+    }
+
+    .continue-to-proposal-btn {
+        padding: 1rem 2rem;
+        font-size: 1.2rem;
+    }
+
+    .back-link {
+        font-size: 1rem;
+    }
+}
+
+/* Tablet and medium screens */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .carousel-container {
+        width: 260px;
+        height: 320px;
+    }
+
+    .carousel-item {
+        transform: rotateY(calc(var(--i) * 60deg)) translateZ(450px);
+    }
+
+    .photo-gallery h2 {
+        font-size: 2.5rem;
+    }
+}
+
+/* Large desktop screens */
+@media (min-width: 1400px) {
+    .carousel-container {
+        width: 320px;
+        height: 400px;
+    }
+
+    .carousel-item {
+        transform: rotateY(calc(var(--i) * 60deg)) translateZ(550px);
+    }
+
+    .photo-gallery h2 {
+        font-size: 3.5rem;
+    }
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Memories</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="memories.css">
+</head>
+
+<body>
+    <audio id="background-music" loop>
+        <source src="song2.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <button id="music-toggle" class="music-control" title="Toggle Music">
+        🎵
+    </button>
+
+    <main>
+
+
+
+
+    </main>
+    <section class="photo-gallery">
+        <h2>MY CUTIE PIE ❤️</h2>
+        <p class="carousel-instruction"></p>
+        <div class="carousel-container" id="carouselContainer">
+            <div class="carousel-spinner" id="carouselSpinner">
+                <div class="carousel-item" style="--i:0">
+                    <img src="WhatsApp Image 2026-02-04 at 10.07.50 AM.jpeg" alt="Memory 1">
+                </div>
+                <div class="carousel-item" style="--i:1">
+                    <img src="WhatsApp Image 2026-02-04 at 10.07.51 AM.jpeg" alt="Memory 2">
+                </div>
+                <div class="carousel-item" style="--i:2">
+                    <img src="WhatsApp Image 2026-02-04 at 10.07.52 AM (1).jpeg" alt="Memory 3">
+                </div>
+                <div class="carousel-item" style="--i:3">
+                    <img src="WhatsApp Image 2026-02-04 at 10.07.52 AM.jpeg" alt="Memory 4">
+                </div>
+                <div class="carousel-item" style="--i:4">
+                    <img src="WhatsApp Image 2026-02-04 at 10.07.53 AM (1).jpeg" alt="Memory 5">
+                </div>
+                <div class="carousel-item" style="--i:5">
+                    <img src="WhatsApp Image 2026-02-04 at 10.07.53 AM.jpeg" alt="Memory 6">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div style="text-align: center; margin: 3rem 0;">
+        <a href="proposal.html" class="continue-to-proposal-btn">Continue to Something Special ❤️</a>
+    </div>
+
+    <div class="back-link-container" style="text-align: center; margin: 5rem 0 3rem 0;">
+        <a href="index.html" class="back-link">&larr; Go Back</a>
+    </div>
+
+    <!-- Image Zoom Modal -->
+    <div class="image-zoom-overlay" id="imageZoomOverlay">
+        <button class="zoom-close-btn" id="zoomCloseBtn">&times;</button>
+        <img src="" alt="Zoomed Image" class="zoomed-image" id="zoomedImage">
+    </div>
+
+    <script src="memories.js"></script>
+</body>
+
+</html>
